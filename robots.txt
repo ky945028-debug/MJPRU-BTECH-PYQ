@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://ky945028-debug.github.io/MJPRU-BTECH-PYQ/sitemap.xml
