@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MJPRU BTech PYQ - Previous Year Question Papers for CS, IT, Mechanical, AI, Chemical, Electrical, ECE and EI students.">
+<meta name="theme-color" content="#10243b">
+<title>MJPRU BTech PYQ | Previous Year Papers</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #10243b;
+  --blue: #1d4ed8;
+  --light: #f3f6fb;
+  --text: #172337;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 17px 5%;
+}
+
+.nav {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: #60a5fa;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #10243b, #1e4774);
+  color: white;
+  text-align: center;
+  padding: 65px 18px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 5vw, 43px);
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #dbeafe;
+  margin-bottom: 25px;
+}
+
+.search-box {
+  max-width: 550px;
+  margin: auto;
+  display: flex;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 15px;
+  font-size: 15px;
+}
+
+.search-box button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 0 20px;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 18px;
+}
+
+.section-title {
+  margin-bottom: 8px;
+  font-size: 25px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 23px;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.stat {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 8px;
+  text-align: center;
+}
+
+.stat h2 {
+  color: var(--blue);
+  font-size: 25px;
+}
+
+.stat p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.branch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.branch-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 19px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.branch-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+
+.branch-card .emoji {
+  font-size: 27px;
+}
+
+.branch-card h3 {
+  font-size: 16px;
+  margin: 8px 0 4px;
+}
+
+.branch-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.branch-card button {
+  margin-top: 13px;
+  background: #eff6ff;
+  color: var(--blue);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 13px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.upload-section {
+  margin-top: 40px;
+  padding: 30px 20px;
+  background: #e8f0ff;
+  border: 1px solid #cbdcff;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.upload-section h2 {
+  margin-bottom: 8px;
+}
+
+.upload-section p {
+  color: var(--muted);
+  margin-bottom: 17px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 30px;
+}
+
+footer p {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-top: 6px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.no-result {
+  color: #dc2626;
+  padding: 20px;
+  display: none;
+}
+
+@media(max-width:700px) {
+  .branch-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .branch-card {
+    padding: 13px;
+  }
+
+  .branch-card h3 {
+    font-size: 14px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    padding: 48px 15px;
+  }
+}
+
+@media(max-width:380px) {
+  .branch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">MJPRU <span>BTECH PYQ</span></div>
+    <a href="#branches">Explore Branches ↓</a>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>MJPRU BTech Previous Year Papers</h1>
+  <p>All Branches • All Semesters • All Exams</p>
+
+  <div class="search-box">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search branch or engineering..."
+      oninput="searchBranches()">
+    <button onclick="searchBranches()">Search</button>
+  </div>
+</section>
+
+<main class="container">
+
+  <div class="stats">
+    <div class="stat">
+      <h2>7</h2>
+      <p>Branches</p>
+    </div>
+    <div class="stat">
+      <h2>8</h2>
+      <p>Semesters</p>
+    </div>
+    <div class="stat">
+      <h2>3</h2>
+      <p>Exam Sections</p>
+    </div>
+    <div class="stat">
+      <h2>FREE</h2>
+      <p>Access</p>
+    </div>
+  </div>
+
+  <section id="branches">
+    <h2 class="section-title">Select Your Branch</h2>
+    <p class="subtitle">
+      Choose your engineering branch to find previous year question papers.
+    </p>
+
+    <div class="branch-grid" id="branchGrid">
+
+      
+<div class="branch-card" data-search="computer science information technology csit">
+  <div class="emoji">💻</div>
+  <h3>Computer Science & IT</h3>
+  <p>CSIT Engineering</p>
+  <button onclick="openBranch('csit')">Explore →</button>
+</div>
+
+      <div class="branch-card" data-search="mechanical">
+        <div class="emoji">⚙️</div>
+        <h3>Mechanical</h3>
+        <p>Mechanical Engineering</p>
+        <button onclick="openBranch('mechanical')">Explore →</button>
+      </div>
+
+      <div class="branch-card" data-search="artificial intelligence ai">
+        <div class="emoji">🤖</div>
+        <h3>Artificial Intelligence</h3>
+        <p>AI Engineering</p>
+        <button onclick="openBranch('ai')">Explore →</button>
+      </div>
+
+      <div class="branch-card" data-search="chemical">
+        <div class="emoji">🧪</div>
+        <h3>Chemical</h3>
+        <p>Chemical Engineering</p>
+        <button onclick="openBranch('chemical')">Explore →</button>
+      </div>
+
+      <div class="branch-card" data-search="electrical">
+        <div class="emoji">⚡</div>
+        <h3>Electrical</h3>
+        <p>Electrical Engineering</p>
+        <button onclick="openBranch('electrical')">Explore →</button>
+      </div>
+
+      <div class="branch-card" data-search="electronics communication ece">
+        <div class="emoji">📡</div>
+        <h3>Electronics & Communication</h3>
+        <p>ECE Engineering</p>
+        <button onclick="openBranch('ece')">Explore →</button>
+      </div>
+
+      <div class="branch-card" data-search="electronics instrumentation ei">
+        <div class="emoji">🔌</div>
+        <h3>Electronics & Instrumentation</h3>
+        <p>EI Engineering</p>
+        <button onclick="openBranch('ei')">Explore →</button>
+      </div>
+
+    </div>
+
+    <p class="no-result" id="noResult">
+      No matching branch found.
+    </p>
+  </section>
+
+  <section class="upload-section">
+    <h2>Have a Previous Year Paper?</h2>
+    <p>Help other MJPRU students by sharing your question papers.</p>
+    <a href="#" class="primary-btn" id="uploadButton">
+      <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSf4ynY-pB59Z3515HGW8KJt1yaYSZn2sgA2PHQ5iXwZaXfeFw/viewform?usp=dialog', '_blank')">
+  Upload PYQ
+      </button>
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <h3>MJPRU BTECH PYQ</h3>
+  <p>Independent student-created educational platform.</p>
+  <p>Not an official MJPRU website.</p>
+  <p>© 2026 MJPRU BTECH PYQ</p>
+</footer>
+
+<script>
+function searchBranches() {
+  const query = document
+    .getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  const cards = document.querySelectorAll(".branch-card");
+  let found = 0;
+
+  cards.forEach(card => {
+    const name = card.dataset.search.toLowerCase();
+    const match = name.includes(query);
+
+    card.classList.toggle("hidden", !match);
+    if (match) found++;
+  });
+
+  document.getElementById("noResult").style.display =
+    found === 0 ? "block" : "none";
+}
+
+function openBranch(branch) {
+  window.location.href = "branch.html?branch=" + branch;
+  }
+</script>
+
+<footer style="
+  background:#101e3b;
+  color:white;
+  padding:35px 20px;
+  text-align:center;
+  margin-top:50px;
+">
+  <h2>MJPRU BTECH PYQ</h2>
+
+  <p>
+    A platform for MJPRU B.Tech students
+    to find and share previous year question papers.
+  </p>
+
+  <p>
+    <a href="upload.html" style="color:#9fc2ff;">
+      Upload Question Paper
+    </a>
+  </p>
+
+  <p>
+    Share knowledge. Help students. Learn together.
+  </p>
+
+  <hr style="border-color:#394966;">
+
+  <p style="font-size:13px;">
+    © 2026 MJPRU BTECH PYQ. All Rights Reserved.
+  </p>
+
+  <p style="font-size:12px;color:#bdc8da;">
+    Independent student project. Not an official MJPRU website.
+  </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MJPRU BTech PYQ - Semesters</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172337}
+header{background:#10243b;color:white;padding:20px}
+header a{color:#bfdbfe;text-decoration:none;font-size:13px}
+header h2{margin-top:12px}
+main{max-width:950px;margin:auto;padding:25px 16px}
+.subtitle{color:#64748b;margin:8px 0 22px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:20px;cursor:pointer;text-align:left}
+.card:hover{border-color:#2563eb}
+.card h3{color:#1d4ed8;margin-bottom:5px}
+.card p{font-size:13px;color:#64748b}
+footer{text-align:center;background:#10243b;color:white;padding:20px;margin-top:35px;font-size:13px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html">← Back to Home</a>
+<h2 id="branchTitle">Select Semester</h2>
+<p>MJPRU BTech Previous Year Question Papers</p>
+</header>
+
+<main>
+<h2>Choose Your Semester</h2>
+<p class="subtitle">Select your semester to find examination papers.</p>
+<div class="grid" id="semesterGrid"></div>
+</main>
+
+<footer>
+MJPRU BTECH PYQ
+<p>Independent student-created educational platform.</p>
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const branch = params.get("branch") || "csit";
+
+const branches = {
+ csit:"Computer Science & Information Technology",
+ mechanical:"Mechanical Engineering",
+ ai:"Artificial Intelligence",
+ chemical:"Chemical Engineering",
+ electrical:"Electrical Engineering",
+ ece:"Electronics & Communication Engineering",
+ ei:"Electronics & Instrumentation Engineering"
+};
+
+document.getElementById("branchTitle").textContent =
+ branches[branch] || "BTech Engineering";
+
+const grid = document.getElementById("semesterGrid");
+
+for(let i=1;i<=8;i++){
+ const card=document.createElement("button");
+ card.className="card";
+ card.innerHTML=
+ "<h3>Semester "+i+"</h3>"+
+ "<p>View Mid Term and End Semester Papers →</p>";
+
+ card.onclick=()=>{
+   window.location.href =
+   "semester.html?branch="+encodeURIComponent(branch)+
+   "&semester="+i;
+ };
+
+ grid.appendChild(card);
+}
+</script>
+</body>
+</html>

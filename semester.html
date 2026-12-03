@@ -1,0 +1,92 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MJPRU BTech PYQ - Exam Papers</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172337}
+header{background:#10243b;color:white;padding:20px}
+header a{color:#bfdbfe;text-decoration:none;font-size:13px}
+header h2{margin-top:12px}
+main{max-width:850px;margin:auto;padding:25px 16px}
+.subtitle{color:#64748b;margin:8px 0 22px;font-size:14px}
+.exam{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin-bottom:14px}
+.exam h3{margin-bottom:7px}
+.exam p{color:#64748b;font-size:13px;margin-bottom:13px}
+.exam button{background:#1d4ed8;color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer}
+.exam button:hover{background:#173ca8}
+footer{text-align:center;background:#10243b;color:white;padding:20px;margin-top:35px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<a id="backLink" href="branch.html">← Back to Semesters</a>
+<h2 id="pageTitle">Semester Papers</h2>
+<p>MJPRU BTech Previous Year Question Papers</p>
+</header>
+
+<main>
+<h2>Choose Examination</h2>
+<p class="subtitle">Select your examination to view and download question papers.</p>
+
+<div class="exam">
+<h3>📝 Mid Term Examination 1</h3>
+<p>All available Mid Term 1 question papers.</p>
+<button onclick="openPapers('mid1')">View & Download Papers →</button>
+</div>
+
+<div class="exam">
+<h3>📝 Mid Term Examination 2</h3>
+<p>All available Mid Term 2 question papers.</p>
+<button onclick="openPapers('mid2')">View & Download Papers →</button>
+</div>
+
+<div class="exam">
+<h3>📚 End Semester Examination</h3>
+<p>All available End Semester question papers.</p>
+<button onclick="openPapers('end')">View & Download Papers →</button>
+</div>
+
+</main>
+
+<footer>
+MJPRU BTECH PYQ
+<p>Independent student-created educational platform.</p>
+</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const branch = params.get("branch") || "csit";
+const semester = params.get("semester") || "1";
+
+const names = {
+csit:"CSIT",
+mechanical:"Mechanical",
+ai:"Artificial Intelligence",
+chemical:"Chemical",
+electrical:"Electrical",
+ece:"ECE",
+ei:"EI"
+};
+
+document.getElementById("pageTitle").textContent =
+(names[branch] || branch) + " - Semester " + semester;
+
+document.getElementById("backLink").href =
+"branch.html?branch=" + encodeURIComponent(branch);
+
+function openPapers(exam) {
+window.location.href =
+"papers.html?branch=" + encodeURIComponent(branch) +
+"&semester=" + encodeURIComponent(semester) +
+"&exam=" + encodeURIComponent(exam);
+}
+</script>
+
+</body>
+</html>
